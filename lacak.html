@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lacak Pesanan – Thors Printing</title>
+  <link rel="stylesheet" href="base.css"/>
+  <link rel="stylesheet" href="lacak.css"/>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="Thors Printing" style="height:60px; width:60px; border-radius:50%; object-fit:cover;">
+    Thors Printing</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="produk.html">Produk</a></li>
+      <li><a href="pesanan.html">Pesanan</a></li>
+      <li><a href="lacak.html" class="active">Lacak</a></li>
+      <li><a href="pembayaran.html">Pembayaran</a></li>
+      <li><a href="https://wa.me/62" target="_blank" class="nav-cta">💬 Chat WhatsApp</a></li>
+    </ul>
+  </nav>
+
+  <div class="track-page">
+    <div class="page-header">
+      <h1>Lacak Pesanan Kamu</h1>
+      <p>Masukkan nomor WhatsApp yang digunakan saat memesan untuk melihat status pesanan.</p>
+    </div>
+
+    <div class="search-box">
+      <div class="search-row">
+        <div class="wa-prefix">+62</div>
+        <input type="tel" id="search-wa" placeholder="8xxxxxxxxxx"
+               onkeydown="if(event.key==='Enter') cariPesanan()"/>
+        <button class="search-btn" onclick="cariPesanan()">Cari</button>
+      </div>
+    </div>
+
+    <div class="results-section" id="results-section" style="display:none;">
+      <div class="results-header">
+        <span class="results-count" id="results-count"></span>
+        <span class="results-wa"    id="results-wa"></span>
+      </div>
+      <div id="order-list"></div>
+    </div>
+
+    <div class="empty-state" id="empty-initial">
+      <div class="icon">📦</div>
+      <h3>Masukkan Nomor WA</h3>
+      <p>Ketik nomor WhatsApp kamu dan tekan <strong>Cari</strong> untuk melihat semua pesananmu.</p>
+    </div>
+
+    <div class="empty-state" id="empty-notfound" style="display:none;">
+      <div class="icon">🔍</div>
+      <h3>Pesanan Tidak Ditemukan</h3>
+      <p>Nomor WhatsApp ini belum memiliki pesanan.<br/>
+         <a href="pesanan.html">Buat pesanan baru →</a></p>
+    </div>
+
+    <div class="empty-state" id="empty-loading" style="display:none;">
+      <div class="icon">⏳</div>
+      <h3>Mencari pesanan…</h3>
+    </div>
+
+    <div class="empty-state" id="empty-error" style="display:none;">
+      <div class="icon">⚠️</div>
+      <h3>Gagal Menghubungi Server</h3>
+      <p id="error-msg">Pastikan XAMPP aktif dan coba lagi.</p>
+    </div>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this) tutupModal()">
+    <div class="modal">
+      <h3>Detail Pesanan</h3>
+      <div class="modal-row"><span class="label">ID Pesanan</span><span class="value" id="m-id">—</span></div>
+      <div class="modal-row"><span class="label">Produk</span><span class="value" id="m-produk">—</span></div>
+      <div class="modal-row"><span class="label">Ukuran</span><span class="value" id="m-ukuran">—</span></div>
+      <div class="modal-row"><span class="label">Jumlah</span><span class="value" id="m-jumlah">—</span></div>
+      <div class="modal-row"><span class="label">Deskripsi</span><span class="value" id="m-deskripsi">—</span></div>
+      <div class="modal-row"><span class="label">Deadline</span><span class="value" id="m-deadline">—</span></div>
+      <div class="modal-row"><span class="label">Metode Bayar</span><span class="value" id="m-metode">—</span></div>
+      <div class="modal-divider"></div>
+      <div class="modal-row">
+        <span class="label" style="font-family:'Syne',sans-serif;font-weight:700;">Total</span>
+        <span class="value" id="m-total"
+              style="font-family:'Syne',sans-serif;font-weight:800;color:var(--yellow);font-size:1.1rem;">—</span>
+      </div>
+      <button class="modal-close" onclick="tutupModal()">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    const BASE_URL = 'http://localhost/thors_printing';
+
+    const iconMap = {
+      'Polaroid':'📸','Stiker':'🏷️','Poster':'🖼️','Spanduk':'📢','Banner':'🎌',
+      'Kartu Nama':'💳','Clothing Baju':'👕','Jasa Pengetikan':'⌨️','Jasa Desain':'🎨'
+    };
+    const metodeLabelMap = { qris:'QRIS', transfer:'Transfer Bank', cash:'Cash' };
+    let currentFound = [];
+
+    function setView(id) {
+      ['empty-initial','empty-notfound','empty-loading','empty-error','results-section']
+        .forEach(i => document.getElementById(i).style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+    }
+
+    async function cariPesanan() {
+      const input = document.getElementById('search-wa').value.trim();
+      if (!input) { alert('Masukkan nomor WA dulu.'); return; }
+
+      setView('empty-loading');
+
+      try {
+        const res  = await fetch(`${BASE_URL}/api/lacak_pesanan.php?no_WA=${encodeURIComponent(input)}`);
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch {
+          document.getElementById('error-msg').textContent = 'Server error: ' + text.slice(0, 150);
+          setView('empty-error');
+          return;
+        }
+
+        if (!data.success) {
+          document.getElementById('error-msg').textContent = data.message || 'Terjadi kesalahan.';
+          setView('empty-error');
+          return;
+        }
+
+        currentFound = data.pesanan || [];
+
+        if (currentFound.length === 0) {
+          setView('empty-notfound');
+          return;
+        }
+
+        setView('results-section');
+        document.getElementById('results-count').textContent = currentFound.length + ' pesanan ditemukan';
+        document.getElementById('results-wa').textContent    = '+62' + input.replace(/^0/, '');
+
+        const list = document.getElementById('order-list');
+        list.innerHTML = '';
+        currentFound.forEach((p, i) => { list.innerHTML += renderCard(p, i); });
+
+      } catch (err) {
+        document.getElementById('error-msg').textContent = 'Tidak bisa menghubungi server: ' + err.message;
+        setView('empty-error');
+      }
+    }
+
+    function renderCard(p, i) {
+      const status      = p.status || 'Produksi';
+      const statusClass = status === 'Selesai' ? 'selesai' : status === 'Bayar Dulu' ? 'bayar' : 'produksi';
+      const icon        = iconMap[p.produk] || '📦';
+      const dl          = p.deadline ? new Date(p.deadline) : null;
+      const diffDays    = dl ? Math.ceil((dl - new Date()) / (1000*60*60*24)) : null;
+      const deadlineText= dl ? dl.toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'}) : '—';
+      const soon        = diffDays !== null && diffDays <= 3 && diffDays >= 0;
+      const actionBtn   = status === 'Bayar Dulu'
+        ? `<a href="pembayaran.html" class="btn-bayar">Bayar →</a>`
+        : `<button class="btn-detail" onclick="bukaDetail(${i})">Detail</button>`;
+      return `
+        <div class="order-card" style="animation:fadeUp .3s ${i*0.05}s ease both">
+          <div class="order-icon-wrap status-${statusClass}">${icon}</div>
+          <div class="order-body">
+            <div class="order-name">${p.produk}${p.ukuran ? ' – ' + p.ukuran : ''}</div>
+            <div class="order-detail">${p.jumlah} ${p.satuan||''} &nbsp;·&nbsp;
+              <span class="deadline-tag${soon?' soon':''}">Deadline: ${deadlineText}${soon?' ⚠️':''}</span>
+            </div>
+            <div class="order-meta">
+              <span class="badge badge-${statusClass}"><span class="badge-dot"></span>${status}</span>
+              <span class="order-id">${p.id||'—'}</span>
+            </div>
+          </div>
+          <div class="order-action">${actionBtn}</div>
+        </div>`;
+    }
+
+    function bukaDetail(i) {
+      const p = currentFound[i];
+      if (!p) return;
+      document.getElementById('m-id').textContent        = p.id || '—';
+      document.getElementById('m-produk').textContent    = p.produk || '—';
+      document.getElementById('m-ukuran').textContent    = p.ukuran || '—';
+      document.getElementById('m-jumlah').textContent    = (p.jumlah||'—') + ' ' + (p.satuan||'');
+      document.getElementById('m-deskripsi').textContent = p.deskripsi || '—';
+      document.getElementById('m-deadline').textContent  = p.deadline
+        ? new Date(p.deadline).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}) : '—';
+      document.getElementById('m-metode').textContent    = metodeLabelMap[p.metode] || (p.metode||'—');
+      document.getElementById('m-total').textContent     = 'Rp ' + (p.total||0).toLocaleString('id');
+      document.getElementById('modal-overlay').classList.add('show');
+    }
+
+    function tutupModal() {
+      document.getElementById('modal-overlay').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

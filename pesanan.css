@@ -1,0 +1,282 @@
+/* ================================================
+   pesanan.css — Halaman Form Pesanan
+   Thors Printing — screenshot-matched design
+   ================================================ */
+
+/* ── LAYOUT ── */
+.order-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  padding: 40px 40px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── FORM CARD (yellow big card) ── */
+.form-card {
+  background: var(--yellow);
+  border-radius: 18px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.4s ease both;
+}
+
+.form-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.form-card .subtitle {
+  color: rgba(26,26,26,0.55);
+  font-size: 0.84rem;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(26,26,26,0.5);
+  font-weight: 800;
+  margin-bottom: 14px;
+  margin-top: 4px;
+}
+
+/* ── FORM ELEMENTS ── */
+.form-group { margin-bottom: 16px; }
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(26,26,26,0.65);
+  margin-bottom: 6px;
+}
+
+.form-group label span { color: var(--danger); }
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: #fff;
+  border: 1.5px solid rgba(0,0,0,0.1);
+  color: var(--text-dark);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+  appearance: none;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(26,26,26,0.35); font-weight: 400; }
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: rgba(0,0,0,0.3);
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.07);
+}
+
+.form-group select option {
+  background: #fff;
+  color: var(--text-dark);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-group .error {
+  font-size: 0.74rem;
+  color: var(--danger);
+  margin-top: 4px;
+  display: none;
+  font-weight: 700;
+}
+
+.form-group.invalid input,
+.form-group.invalid select,
+.form-group.invalid textarea { border-color: var(--danger); }
+.form-group.invalid .error    { display: block; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ── UPLOAD ZONE ── */
+.upload-zone {
+  border: 2px dashed rgba(0,0,0,0.2);
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: rgba(255,255,255,0.4);
+}
+
+.upload-zone:hover,
+.upload-zone.dragover {
+  border-color: rgba(0,0,0,0.4);
+  background: rgba(255,255,255,0.6);
+}
+
+.upload-zone .upload-icon { font-size: 1.8rem; margin-bottom: 8px; }
+
+.upload-zone p {
+  font-size: 0.8rem;
+  color: rgba(26,26,26,0.55);
+}
+
+.upload-zone p strong { color: var(--text-dark); font-weight: 800; }
+
+.upload-preview {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: rgba(26,26,26,0.6);
+  display: none;
+  font-weight: 600;
+}
+
+.upload-preview span { color: var(--text-dark); }
+
+/* ── PRODUK SELECTOR ── */
+.produk-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.produk-opt {
+  border: 1.5px solid rgba(0,0,0,0.12);
+  border-radius: 8px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: rgba(255,255,255,0.45);
+}
+
+.produk-opt:hover { border-color: rgba(0,0,0,0.28); background: rgba(255,255,255,0.7); }
+
+.produk-opt.selected {
+  border-color: rgba(0,0,0,0.55);
+  background: rgba(255,255,255,0.85);
+}
+
+.produk-opt .opt-icon  { font-size: 1.3rem; margin-bottom: 4px; }
+.produk-opt .opt-name  { font-size: 0.7rem; font-weight: 800; color: var(--text-dark); }
+.produk-opt .opt-price { font-size: 0.65rem; color: rgba(26,26,26,0.5); font-weight: 600; }
+
+/* ── SUMMARY CARD (right panel — also yellow, darker) ── */
+.summary-card {
+  background: var(--yellow);
+  border-radius: 14px;
+  padding: 24px 22px;
+  position: sticky;
+  top: 80px;
+  height: fit-content;
+  box-shadow: var(--shadow-card);
+  animation: fadeUp 0.4s 0.1s ease both;
+}
+
+.summary-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  font-size: 0.86rem;
+}
+
+.summary-row .label { color: rgba(26,26,26,0.55); font-weight: 600; }
+.summary-row .value { font-weight: 700; color: var(--text-dark); text-align: right; max-width: 60%; }
+
+.summary-divider {
+  height: 1px;
+  background: rgba(0,0,0,0.12);
+  margin: 14px 0;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summary-total .label {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+.summary-total .amount {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: var(--text-dark);
+}
+
+.btn-pesan {
+  display: block;
+  width: 100%;
+  background: var(--text-dark);
+  color: var(--yellow);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 13px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  margin-top: 18px;
+  transition: opacity 0.2s, transform 0.15s;
+  text-align: center;
+}
+
+.btn-pesan:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 0.72rem;
+  color: rgba(26,26,26,0.45);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .order-layout { grid-template-columns: 1fr; padding: 20px 16px; gap: 20px; }
+  .summary-card { position: static; }
+  .form-row     { grid-template-columns: 1fr; }
+  .produk-list  { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .produk-list { grid-template-columns: repeat(2, 1fr); }
+  .form-card   { padding: 22px 16px; }
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Buat Pesanan – Thors Printing</title>
+  <link rel="stylesheet" href="base.css"/>
+  <link rel="stylesheet" href="pesanan.css"/>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="Thors Printing" style="height:60px; width:60px; border-radius:50%; object-fit:cover;">
+    </a>Thors Printing
+    <ul class="nav-links">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="produk.html">Produk</a></li>
+      <li><a href="pesanan.html" class="active">Pesanan</a></li>
+      <li><a href="lacak.html">Lacak</a></li>
+      <li><a href="pembayaran.html">Pembayaran</a></li>
+      <li><a href="https://wa.me/62" target="_blank" class="nav-cta">💬 Chat WhatsApp</a></li>
+    </ul>
+  </nav>
+
+  <div class="order-layout">
+    <div class="form-card">
+      <h2>Buat Pesanan</h2>
+      <p class="subtitle">Isi data lengkap di bawah ini. Semua field bertanda * wajib diisi.</p>
+
+      <div class="section-title">Data Pelanggan</div>
+      <div class="form-row">
+        <div class="form-group" id="fg-nama">
+          <label>Nama Lengkap <span>*</span></label>
+          <input type="text" id="nama" placeholder="Contoh: Farhan Ahmad"/>
+          <div class="error">Nama tidak boleh kosong.</div>
+        </div>
+        <div class="form-group" id="fg-wa">
+          <label>Nomor WhatsApp <span>*</span></label>
+          <input type="tel" id="wa" placeholder="08xxxxxxxxxx"/>
+          <div class="error">Masukkan nomor WA yang valid.</div>
+        </div>
+      </div>
+      <div class="form-group" id="fg-alamat">
+        <label>Alamat Lengkap <span>*</span></label>
+        <input type="text" id="alamat" placeholder="Jl. Contoh No. 10, Kota"/>
+        <div class="error">Alamat tidak boleh kosong.</div>
+      </div>
+
+      <div class="section-title" style="margin-top:28px;">Detail Pesanan</div>
+      <div class="form-group">
+        <label>Pilih Produk <span>*</span></label>
+        <div class="produk-list" id="produk-list">
+          <div class="produk-opt" data-produk="Polaroid"        data-harga="1000"  data-satuan="lembar"  onclick="pilihProduk(this)"><div class="opt-icon">📸</div><div class="opt-name">Polaroid</div><div class="opt-price">Rp 1.000/lbr</div></div>
+          <div class="produk-opt" data-produk="Stiker"          data-harga="5000"  data-satuan="pcs"     onclick="pilihProduk(this)"><div class="opt-icon">🏷️</div><div class="opt-name">Stiker</div><div class="opt-price">Rp 5.000/pcs</div></div>
+          <div class="produk-opt" data-produk="Poster"          data-harga="45000" data-satuan="lembar"  onclick="pilihProduk(this)"><div class="opt-icon">🖼️</div><div class="opt-name">Poster</div><div class="opt-price">Rp 45.000/lbr</div></div>
+          <div class="produk-opt" data-produk="Spanduk"         data-harga="15000" data-satuan="meter"   onclick="pilihProduk(this)"><div class="opt-icon">📢</div><div class="opt-name">Spanduk</div><div class="opt-price">Rp 15.000/m</div></div>
+          <div class="produk-opt" data-produk="Banner"          data-harga="17000" data-satuan="lembar"  onclick="pilihProduk(this)"><div class="opt-icon">🎌</div><div class="opt-name">Banner</div><div class="opt-price">Rp 17.000/lbr</div></div>
+          <div class="produk-opt" data-produk="Kartu Nama"      data-harga="200"   data-satuan="pcs"     onclick="pilihProduk(this)"><div class="opt-icon">💳</div><div class="opt-name">Kartu Nama</div><div class="opt-price">Rp 200/pcs</div></div>
+          <div class="produk-opt" data-produk="Clothing Baju"   data-harga="40000" data-satuan="pcs"     onclick="pilihProduk(this)"><div class="opt-icon">👕</div><div class="opt-name">Clothing</div><div class="opt-price">Rp 40.000/pcs</div></div>
+          <div class="produk-opt" data-produk="Jasa Pengetikan" data-harga="10000" data-satuan="dokumen" onclick="pilihProduk(this)"><div class="opt-icon">⌨️</div><div class="opt-name">Pengetikan</div><div class="opt-price">Rp 10.000+</div></div>
+          <div class="produk-opt" data-produk="Jasa Desain"     data-harga="15000" data-satuan="desain"  onclick="pilihProduk(this)"><div class="opt-icon">🎨</div><div class="opt-name">Desain</div><div class="opt-price">Rp 15.000+</div></div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" id="fg-ukuran">
+          <label>Ukuran</label>
+          <select id="ukuran"><option value="">-- Pilih Ukuran --</option></select>
+        </div>
+        <div class="form-group" id="fg-jumlah">
+          <label>Jumlah <span>*</span></label>
+          <input type="number" id="jumlah" placeholder="0" min="1" value="1" oninput="hitungTotal()"/>
+          <div class="error">Jumlah minimal 1.</div>
+        </div>
+      </div>
+
+      <div class="form-group" id="fg-deadline">
+        <label>Deadline <span>*</span></label>
+        <input type="date" id="deadline"/>
+        <div class="error">Tentukan tanggal deadline.</div>
+      </div>
+
+      <div class="form-group">
+        <label>Deskripsi / Catatan Tambahan</label>
+        <textarea id="deskripsi" placeholder="Contoh: warna harus sesuai, kertas glossy, dll."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Upload Desain (opsional)</label>
+        <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()">
+          <input type="file" id="file-input" accept="image/*,.pdf" style="display:none" onchange="handleFile(this)"/>
+          <div class="upload-icon">📁</div>
+          <p><strong>Klik untuk upload</strong> atau drag & drop di sini</p>
+          <p>Format: JPG, PNG, PDF (maks. 10MB)</p>
+        </div>
+        <div class="upload-preview" id="upload-preview">File dipilih: <span id="file-name"></span></div>
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-card">
+      <h3>Ringkasan Pesanan</h3>
+      <div class="summary-row"><span class="label">Produk</span><span class="value" id="s-produk">—</span></div>
+      <div class="summary-row"><span class="label">Ukuran</span><span class="value" id="s-ukuran">—</span></div>
+      <div class="summary-row"><span class="label">Jumlah</span><span class="value" id="s-jumlah">—</span></div>
+      <div class="summary-row"><span class="label">Deadline</span><span class="value" id="s-deadline">—</span></div>
+      <div class="summary-row"><span class="label">Harga Satuan</span><span class="value" id="s-harga">—</span></div>
+      <div class="summary-divider"></div>
+      <div class="summary-total">
+        <span class="label">Total</span>
+        <span class="amount" id="s-total">Rp 0</span>
+      </div>
+      <button class="btn-pesan" id="btn-submit" onclick="submitPesanan()">Lanjut Pembayaran →</button>
+      <p class="note">Dengan menekan tombol di atas, kamu setuju dengan syarat & ketentuan Thors Printing.</p>
+    </div>
+  </div>
+
+  <script>
+    const BASE_URL = 'http://localhost/thors_printing';
+
+    const produkSizes = {
+      'Polaroid':['2R','3R','4R'],'Stiker':['5CM','7CM'],'Poster':['A3','A4','A5'],
+      'Spanduk':['3x1 M','4x1 M'],'Banner':['X-Banner','Y-Banner'],'Kartu Nama':['9x5.5 cm'],
+      'Clothing Baju':['S','M','L','XL'],'Jasa Pengetikan':['Per Halaman','Per Dokumen'],
+      'Jasa Desain':['Logo','Poster','Banner','Kartu Nama','Lainnya']
+    };
+    let selectedProduk = null, hargaSatuan = 0, satuan = '';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Auto-pilih produk dari URL parameter (dari produk.html)
+      const params = new URLSearchParams(window.location.search);
+      const p = params.get('produk');
+      if (p) {
+        const map = {
+          polaroid:'Polaroid', stiker:'Stiker', poster:'Poster', spanduk:'Spanduk',
+          banner:'Banner', kartunama:'Kartu Nama', baju:'Clothing Baju',
+          pengetikan:'Jasa Pengetikan', desain:'Jasa Desain'
+        };
+        const name = map[p];
+        if (name) {
+          const el = document.querySelector(`.produk-opt[data-produk="${name}"]`);
+          if (el) pilihProduk(el);
+        }
+      }
+      document.getElementById('deadline').min = new Date().toISOString().split('T')[0];
+    });
+
+    function pilihProduk(el) {
+      document.querySelectorAll('.produk-opt').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedProduk = el.dataset.produk;
+      hargaSatuan    = parseInt(el.dataset.harga);
+      satuan         = el.dataset.satuan;
+      const sizes = produkSizes[selectedProduk] || [];
+      const sel = document.getElementById('ukuran');
+      sel.innerHTML = '<option value="">-- Pilih Ukuran --</option>';
+      sizes.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
+      if (sizes.length === 1) sel.value = sizes[0];
+      document.getElementById('s-produk').textContent = selectedProduk;
+      document.getElementById('s-harga').textContent  = 'Rp ' + hargaSatuan.toLocaleString('id') + ' / ' + satuan;
+      hitungTotal();
+    }
+
+    function hitungTotal() {
+      const jumlah = parseInt(document.getElementById('jumlah').value) || 0;
+      document.getElementById('s-jumlah').textContent = jumlah ? jumlah + ' ' + satuan : '—';
+      document.getElementById('s-total').textContent  = 'Rp ' + (hargaSatuan * jumlah).toLocaleString('id');
+      const dl = document.getElementById('deadline').value;
+      if (dl) document.getElementById('s-deadline').textContent =
+        new Date(dl).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+      document.getElementById('s-ukuran').textContent = document.getElementById('ukuran').value || '—';
+    }
+
+    document.getElementById('ukuran').addEventListener('change', hitungTotal);
+    document.getElementById('deadline').addEventListener('change', hitungTotal);
+
+    function handleFile(input) {
+      if (input.files[0]) {
+        document.getElementById('file-name').textContent = input.files[0].name;
+        document.getElementById('upload-preview').style.display = 'block';
+      }
+    }
+
+    const zone = document.getElementById('upload-zone');
+    zone.addEventListener('dragover',  e => { e.preventDefault(); zone.classList.add('dragover'); });
+    zone.addEventListener('dragleave', ()  => zone.classList.remove('dragover'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault(); zone.classList.remove('dragover');
+      const f = e.dataTransfer.files[0];
+      if (f) { document.getElementById('file-name').textContent = f.name; document.getElementById('upload-preview').style.display = 'block'; }
+    });
+
+    function validate() {
+      let ok = true;
+      const fields = [
+        {id:'nama',     fg:'fg-nama',     check: v => v.trim().length > 0},
+        {id:'wa',       fg:'fg-wa',       check: v => /^0[0-9]{8,12}$/.test(v.trim())},
+        {id:'alamat',   fg:'fg-alamat',   check: v => v.trim().length > 0},
+        {id:'jumlah',   fg:'fg-jumlah',   check: v => parseInt(v) >= 1},
+        {id:'deadline', fg:'fg-deadline', check: v => v !== ''},
+      ];
+      fields.forEach(f => {
+        const val = document.getElementById(f.id).value;
+        const fg  = document.getElementById(f.fg);
+        if (!f.check(val)) { fg.classList.add('invalid'); ok = false; }
+        else fg.classList.remove('invalid');
+      });
+      if (!selectedProduk) { alert('Pilih produk terlebih dahulu!'); ok = false; }
+      return ok;
+    }
+
+    async function submitPesanan() {
+      if (!validate()) return;
+
+      const btn = document.getElementById('btn-submit');
+      btn.disabled    = true;
+      btn.textContent = 'Memproses…';
+
+      const payload = {
+        nama        : document.getElementById('nama').value.trim(),
+        no_WA       : document.getElementById('wa').value.trim(),
+        alamat      : document.getElementById('alamat').value.trim(),
+        nama_produk : selectedProduk,
+        ukuran      : document.getElementById('ukuran').value,
+        jumlah      : parseInt(document.getElementById('jumlah').value) || 1,
+        deadline    : document.getElementById('deadline').value,
+        catatan     : document.getElementById('deskripsi').value.trim(),
+        satuan,
+      };
+
+      try {
+        const res  = await fetch(`${BASE_URL}/api/submit_pesanan.php`, {
+          method : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body   : JSON.stringify(payload),
+        });
+
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch {
+          alert('Server error. Detail:\n' + text.slice(0, 300));
+          btn.disabled    = false;
+          btn.textContent = 'Lanjut Pembayaran →';
+          return;
+        }
+
+        if (!data.success) {
+          alert('Gagal: ' + (data.message || 'Terjadi kesalahan.'));
+          btn.disabled    = false;
+          btn.textContent = 'Lanjut Pembayaran →';
+          return;
+        }
+
+        // Simpan id_pesanan ke sessionStorage untuk dipakai di pembayaran.html
+        sessionStorage.setItem('pesanan_aktif', JSON.stringify({
+          id_pesanan : data.id_pesanan,
+          produk     : data.nama_produk,
+          ukuran     : data.ukuran,
+          jumlah     : data.jumlah,
+          satuan     : data.satuan,
+          deadline   : data.deadline,
+          nama       : data.nama,
+          wa         : data.no_WA,
+          total      : data.total,
+        }));
+
+        window.location.href = 'pembayaran.html';
+
+      } catch (err) {
+        alert('Tidak bisa menghubungi server. Pastikan XAMPP aktif.\n' + err.message);
+        btn.disabled    = false;
+        btn.textContent = 'Lanjut Pembayaran →';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thors Printing</title>
+  <link rel="stylesheet" href="base.css"/>
+  <link rel="stylesheet" href="index.css"/>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       POPUP MODAL — muncul pertama kali masuk
+  ══════════════════════════════════════════ -->
+  <div class="wa-modal-overlay" id="wa-modal">
+    <div class="wa-input-box">
+      <h3>Halo! Masukkan Nomor WhatsApp Kamu!</h3>
+      <p>Nomor WhatsApp kamu nantinya akan digunakan untuk melacak pesanan.</p>
+      <div class="wa-input-row">
+        <div class="wa-prefix">+62</div>
+        <input type="tel" placeholder="8xxxxxxxxxx" id="wa-number" autocomplete="tel"/>
+        <button class="wa-btn" onclick="mulaiPesan()">Mulai Pesan →</button>
+      </div>
+      <div class="wa-divider">— atau —</div>
+      <a href="lacak.html" class="track-link">📦 Lacak Pesanan Anda</a>
+      <button class="wa-skip" onclick="skipModal()">Lewati, masuk dulu →</button>
+    </div>
+  </div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="Thors Printing" style="height:60px; width:px; border-radius:50%; object-fit:cover;">
+      Thors Printing
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Beranda</a></li>
+      <li><a href="produk.html">Produk</a></li>
+      <li><a href="pesanan.html">Pesanan</a></li>
+      <li><a href="lacak.html">Lacak</a></li>
+      <li><a href="pembayaran.html">Pembayaran</a></li>
+      <li><a href="https://wa.me/62" target="_blank" class="nav-cta">💬 Chat WhatsApp</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge"><span></span> Fast & Custom Printing</div>
+      <h1>Cetak custom jadi lebih <em>mudah</em> dan <em>cepat</em> dari biasanya 🚀</h1>
+      <p>Pilih produk, upload desain, dan pesan dalam hitungan menit. Pantau produksi secara real time lewat nomor WA kamu.</p>
+      <div class="hero-actions">
+        <a href="pesanan.html" class="btn-primary">Buat Pesanan Sekarang →</a>
+        <a href="lacak.html" class="btn-secondary">Lacak Pesanan ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUK UNGGULAN -->
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Katalog</div>
+        <h2 class="section-title">Produk Unggulan</h2>
+      </div>
+      <a href="produk.html" class="see-all">Lihat Semua →</a>
+    </div>
+    <div class="product-grid">
+      <a href="pesanan.html?produk=polaroid" class="product-card" style="animation-delay:.05s">
+      <div class="product-thumb">
+     <img src="polaroid.jpg" alt="Polaroid"> </div>
+        <div class="product-info">
+          <div class="product-name">Polaroid</div>
+          <div class="product-size">2R, 3R, 4R</div>
+          <div class="product-price">Rp 1.000 <span>/ lembar</span></div>
+        </div>
+      </a>
+      <a href="pesanan.html?produk=stiker" class="product-card" style="animation-delay:.1s">
+      <div class="product-thumb">
+        <img src="Stiker.jpg" alt="Stiker"></div>
+        <div class="product-info">
+          <div class="product-name">Stiker</div>
+          <div class="product-size">5CM, 7CM</div>
+          <div class="product-price">Rp 5.000 <span>/ pcs</span></div>
+        </div>
+      </a>
+      <a href="pesanan.html?produk=poster" class="product-card" style="animation-delay:.15s">
+      <div class="product-thumb">
+     <img src="Poster.jpg" alt="Poster"> </div>        
+        <div class="product-info">
+          <div class="product-name">Poster</div>
+          <div class="product-size">A3, A4, A5</div>
+          <div class="product-price">Rp 45.000 <span>/ lembar</span></div>
+        </div>
+      </a>
+      <a href="pesanan.html?produk=spanduk" class="product-card" style="animation-delay:.2s">
+      <div class="product-thumb">
+      <img src="Spanduk.jpg" alt="Spanduk"> </div>        
+        <div class="product-info">
+          <div class="product-name">Spanduk</div>
+          <div class="product-size">3x1 M, 4x1 M</div>
+          <div class="product-price">Rp 15.000 <span>/ meter</span></div>
+        </div>
+      </a>
+      <a href="pesanan.html?produk=banner" class="product-card" style="animation-delay:.25s">
+        <div class="product-thumb">
+        <img src="Banner.jpg" alt="Banner"> </div> 
+        <div class="product-info">
+          <div class="product-name">Banner</div>
+          <div class="product-size">X-Banner, Y-Banner</div>
+          <div class="product-price">Rp 17.000 <span>/ lembar</span></div>
+        </div>
+      </a>
+      <a href="pesanan.html?produk=baju" class="product-card" style="animation-delay:.3s">
+        <div class="product-thumb">
+        <img src="Clothing.jpg" alt="Clothing"> </div>
+        <div class="product-info">
+          <div class="product-name">Clothing Baju</div>
+          <div class="product-size">S, M, L, XL</div>
+          <div class="product-price">Rp 40.000 <span>/ pcs</span></div>
+        </div>
+      </a>
+      <a href="pesanan.html?produk=kartunama" class="product-card" style="animation-delay:.35s">
+        <div class="product-thumb">
+        <img src="Kartu nama.jpg" alt="Kartu Nama"> </div>        
+        <div class="product-info">
+          <div class="product-name">Kartu Nama</div>
+          <div class="product-size">9 x 5.5 cm</div>
+          <div class="product-price">Rp 200 <span>/ pcs</span></div>
+        </div>
+      </a>
+      <a href="pesanan.html?produk=desain" class="product-card" style="animation-delay:.4s">
+      <div class="product-thumb">
+        <img src="Desain.jpg" alt="Desain"> </div>        
+        <div class="product-info">
+          <div class="product-name">Jasa Desain</div>
+          <div class="product-size">Semua kebutuhan</div>
+          <div class="product-price">Rp 15.000 <span>mulai dari</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Cara Kerja</div>
+        <h2 class="section-title">Pesan dalam 4 Langkah</h2>
+      </div>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">🛍️</div>
+        <div class="step-title">Pilih Produk</div>
+        <div class="step-desc">Pilih produk yang kamu butuhkan dari katalog kami. Tersedia berbagai pilihan ukuran dan jenis.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">📤</div>
+        <div class="step-title">Upload Desain</div>
+        <div class="step-desc">Upload file desain kamu atau gunakan jasa desain kami. Format JPG, PNG, PDF diterima.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">💳</div>
+        <div class="step-title">Lakukan Pembayaran</div>
+        <div class="step-desc">Bayar via QRIS, Transfer Bank, atau Cash. Konfirmasi otomatis dikirim ke WhatsApp kamu.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon">📦</div>
+        <div class="step-title">Pantau Produksi</div>
+        <div class="step-desc">Lacak status pesanan kamu secara real time. Notifikasi dikirim via WhatsApp setiap update.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h2>Siap cetak sekarang? 🎉</h2>
+        <p>Ribuan pelanggan sudah mempercayai Thors Printing untuk kebutuhan cetak mereka. Giliran kamu!</p>
+      </div>
+      <a href="pesanan.html" class="cta-btn">Buat Pesanan →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">⚡ Thors Printing</div>
+    <ul class="footer-links">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="produk.html">Produk</a></li>
+      <li><a href="pesanan.html">Pesanan</a></li>
+      <li><a href="lacak.html">Lacak</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Thors Printing. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // ── MODAL LOGIC ──
+    // Selalu tampilkan popup setiap kali halaman dibuka
+    window.addEventListener('DOMContentLoaded', () => {
+      // Isi nomor WA jika sudah tersimpan sebelumnya
+      const saved = localStorage.getItem('wa_number');
+      if (saved) {
+        const cleaned = saved.replace('+62', '').replace(/^0/, '');
+        document.getElementById('wa-number').value = cleaned;
+      }
+
+      // Paksa show modal setelah halaman siap
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          showModal();
+        });
+      });
+    });
+
+    function showModal() {
+      const modal = document.getElementById('wa-modal');
+      modal.classList.remove('hide');
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      // Fokus ke input setelah animasi
+      setTimeout(() => {
+        document.getElementById('wa-number').focus();
+        document.getElementById('wa-number').select();
+      }, 350);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('wa-modal');
+      modal.classList.remove('show');
+      modal.classList.add('hide');
+      document.body.style.overflow = '';
+    }
+
+    function mulaiPesan() {
+      const input = document.getElementById('wa-number');
+      const num = input.value.trim();
+      if (!num) {
+        input.focus();
+        input.style.outline = '2px solid #e05c5c';
+        input.style.outlineOffset = '2px';
+        return;
+      }
+      localStorage.setItem('wa_number', '+62' + num);
+      closeModal();
+      window.location.href = 'pesanan.html';
+    }
+
+    function skipModal() {
+      closeModal();
+    }
+
+    // Tekan Enter = submit
+    document.getElementById('wa-number').addEventListener('keydown', e => {
+      if (e.key === 'Enter') mulaiPesan();
+    });
+
+    // Reset outline merah saat mulai ketik
+    document.getElementById('wa-number').addEventListener('input', e => {
+      e.target.style.outline = '';
+    });
+  </script>
+</body>
+</html>

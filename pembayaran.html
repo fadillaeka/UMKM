@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pembayaran – Thors Printing</title>
+  <link rel="stylesheet" href="base.css"/>
+  <link rel="stylesheet" href="pembayaran.css"/>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="Thors Printing" style="height:60px; width:60px; border-radius:50%; object-fit:cover;">
+    Thors Printing</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="produk.html">Produk</a></li>
+      <li><a href="pesanan.html">Pesanan</a></li>
+      <li><a href="lacak.html">Lacak</a></li>
+      <li><a href="pembayaran.html" class="active">Pembayaran</a></li>
+      <li><a href="https://wa.me/6281347213689" target="_blank" class="nav-cta">💬 Chat WhatsApp</a></li>
+    </ul>
+  </nav>
+
+  <div class="pay-layout">
+    <div class="method-card">
+      <h2>Konfirmasi Pembayaran</h2>
+      <p class="subtitle">Pilih metode pembayaran dan upload bukti transfer (jika perlu).</p>
+
+      <div class="section-title">Metode Pembayaran</div>
+      <div class="method-list">
+        <label class="method-opt selected" onclick="pilihMetode('qris',this)">
+          <input type="radio" name="metode" value="qris" checked/>
+          <span class="method-icon">📱</span>
+          <div class="method-info">
+            <div class="method-name">QRIS</div>
+            <div class="method-desc">Scan QR dengan semua e-wallet & m-banking</div>
+          </div>
+        </label>
+        <label class="method-opt" onclick="pilihMetode('transfer',this)">
+          <input type="radio" name="metode" value="transfer"/>
+          <span class="method-icon">🏦</span>
+          <div class="method-info">
+            <div class="method-name">Transfer Bank</div>
+            <div class="method-desc">Transfer ke rekening BRI / BCA / Mandiri</div>
+          </div>
+        </label>
+        <label class="method-opt" onclick="pilihMetode('cash',this)">
+          <input type="radio" name="metode" value="cash"/>
+          <span class="method-icon">💵</span>
+          <div class="method-info">
+            <div class="method-name">Cash</div>
+            <div class="method-desc">Bayar langsung ke toko Thors Printing</div>
+          </div>
+        </label>
+      </div>
+
+      <!-- QRIS -->
+      <div class="method-detail active" id="detail-qris">
+        <p>Scan QR code di bawah menggunakan aplikasi e-wallet atau m-banking kamu.</p>
+        <div class="qris-placeholder">
+          <div class="qr-mock">QR</div>
+          <p>Thors Printing – QRIS</p>
+        </div>
+        <div class="section-title" style="margin-top:20px;">Upload Bukti Pembayaran</div>
+        <div class="upload-bukti" onclick="document.getElementById('bukti-input').click()">
+          <input type="file" id="bukti-input" accept="image/*" style="display:none" onchange="handleBukti(this)"/>
+          <p><strong>Klik untuk upload</strong> screenshot bukti transfer</p>
+          <p>Format JPG/PNG</p>
+        </div>
+        <div class="bukti-preview" id="bukti-preview">✅ File: <span id="bukti-name"></span></div>
+      </div>
+
+      <!-- TRANSFER -->
+      <div class="method-detail" id="detail-transfer">
+        <p>Transfer ke rekening berikut, lalu upload bukti di bawah.</p>
+        <div class="rekening-box">
+          <div class="rekening-info">
+            <div class="label">BRI</div>
+            <div class="value">726135187</div>
+            <div class="atas-nama">A.n Thor</div>
+          </div>
+          <button class="copy-btn" onclick="copyRek('726135187')">Salin</button>
+        </div>
+        <div class="section-title" style="margin-top:20px;">Upload Bukti Transfer</div>
+        <div class="upload-bukti" onclick="document.getElementById('bukti-input').click()">
+          <p><strong>Klik untuk upload</strong> screenshot bukti transfer</p>
+          <p>Format JPG/PNG</p>
+        </div>
+      </div>
+
+      <!-- CASH -->
+      <div class="method-detail" id="detail-cash">
+        <p>Datang langsung ke toko Thors Printing dan tunjukkan nomor pesanan kamu kepada kasir.</p>
+        <div class="cash-info-box">
+          <div class="info-label">Jam Operasional</div>
+          <div class="info-value">Senin – Sabtu, 08.00 – 21.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="order-summary-card">
+      <h3>Ringkasan Pesanan</h3>
+      <div class="sum-row"><span class="label">ID Pesanan</span><span class="value" id="p-id">—</span></div>
+      <div class="sum-row"><span class="label">Produk</span><span class="value" id="p-produk">—</span></div>
+      <div class="sum-row"><span class="label">Ukuran</span><span class="value" id="p-ukuran">—</span></div>
+      <div class="sum-row"><span class="label">Jumlah</span><span class="value" id="p-jumlah">—</span></div>
+      <div class="sum-row"><span class="label">Deadline</span><span class="value" id="p-deadline">—</span></div>
+      <div class="sum-row"><span class="label">Nama</span><span class="value" id="p-nama">—</span></div>
+      <div class="sum-divider"></div>
+      <div class="sum-total">
+        <span class="label">Total</span>
+        <span class="amount" id="p-total">Rp 0</span>
+      </div>
+      <button class="btn-konfirmasi" id="btn-konfirmasi" onclick="konfirmasi()">Konfirmasi Pembayaran ✓</button>
+      <button class="btn-back" onclick="window.location.href='pesanan.html'">← Kembali ke Pesanan</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS OVERLAY -->
+  <div class="success-overlay" id="success-overlay">
+    <div class="success-box">
+      <div class="success-icon">✅</div>
+      <h2>Pembayaran Berhasil!</h2>
+      <p>Pesanan kamu sudah diterima. Tim kami akan segera memproses dan menghubungi kamu via WhatsApp.</p>
+      <div class="success-id">ID Pesanan: <strong id="success-id-val">—</strong></div>
+      <div class="success-actions">
+        <a href="lacak.html" class="btn-lacak">Lacak Pesanan Saya →</a>
+        <a href="index.html" class="btn-home">Kembali ke Beranda</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BASE_URL = 'http://localhost/thors_printing';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Baca data dari sessionStorage (diisi oleh pesanan.html)
+      const raw = sessionStorage.getItem('pesanan_aktif');
+      if (!raw) {
+        // Tidak ada data → mungkin buka langsung tanpa lewat pesanan
+        document.querySelector('.order-summary-card').innerHTML +=
+          '<p style="color:#f87171;margin-top:12px;">⚠️ Data pesanan tidak ditemukan.<br>Silakan <a href="pesanan.html">buat pesanan</a> terlebih dahulu.</p>';
+        document.getElementById('btn-konfirmasi').disabled = true;
+        return;
+      }
+      const data = JSON.parse(raw);
+      document.getElementById('p-id').textContent     = data.id_pesanan ? 'TP' + data.id_pesanan : '—';
+      document.getElementById('p-produk').textContent = data.produk || '—';
+      document.getElementById('p-ukuran').textContent = data.ukuran || '—';
+      document.getElementById('p-jumlah').textContent = (data.jumlah || '—') + ' ' + (data.satuan || '');
+      document.getElementById('p-nama').textContent   = data.nama || '—';
+      document.getElementById('p-total').textContent  = 'Rp ' + (data.total || 0).toLocaleString('id');
+      if (data.deadline) document.getElementById('p-deadline').textContent =
+        new Date(data.deadline).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+    });
+
+    let metodeAktif = 'qris';
+
+    function pilihMetode(id, el) {
+      document.querySelectorAll('.method-opt').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      document.querySelectorAll('.method-detail').forEach(d => d.classList.remove('active'));
+      document.getElementById('detail-' + id).classList.add('active');
+      metodeAktif = id;
+    }
+
+    function copyRek(no) {
+      navigator.clipboard.writeText(no).then(() => {
+        const btn = event.target;
+        btn.textContent = 'Tersalin ✓';
+        setTimeout(() => btn.textContent = 'Salin', 2000);
+      });
+    }
+
+    function handleBukti(input) {
+      if (input.files[0]) {
+        document.getElementById('bukti-name').textContent      = input.files[0].name;
+        document.getElementById('bukti-preview').style.display = 'block';
+      }
+    }
+
+    async function konfirmasi() {
+      const raw = sessionStorage.getItem('pesanan_aktif');
+      if (!raw) { alert('Data pesanan tidak ditemukan.'); return; }
+      const data = JSON.parse(raw);
+
+      if (!data.id_pesanan) {
+        alert('ID pesanan tidak valid. Silakan buat pesanan ulang.');
+        return;
+      }
+
+      const btn = document.getElementById('btn-konfirmasi');
+      btn.disabled    = true;
+      btn.textContent = 'Memproses…';
+
+      try {
+        const res  = await fetch(`${BASE_URL}/api/konfirmasi_bayar.php`, {
+          method : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body   : JSON.stringify({
+            id_pesanan  : data.id_pesanan,
+            metode_bayar: metodeAktif,
+            total_bayar : data.total,
+          }),
+        });
+
+        const text = await res.text();
+        let result;
+        try {
+          result = JSON.parse(text);
+        } catch {
+          alert('Server error. Detail:\n' + text.slice(0, 300));
+          btn.disabled    = false;
+          btn.textContent = 'Konfirmasi Pembayaran ✓';
+          return;
+        }
+
+        if (!result.success) {
+          alert('Gagal: ' + (result.message || 'Terjadi kesalahan.'));
+          btn.disabled    = false;
+          btn.textContent = 'Konfirmasi Pembayaran ✓';
+          return;
+        }
+
+        // Berhasil — bersihkan sessionStorage dan tampilkan sukses
+        sessionStorage.removeItem('pesanan_aktif');
+        document.getElementById('success-id-val').textContent = 'TP' + result.id_pesanan;
+        document.getElementById('success-overlay').classList.add('show');
+
+      } catch (err) {
+        alert('Tidak bisa menghubungi server. Pastikan XAMPP aktif.\n' + err.message);
+        btn.disabled    = false;
+        btn.textContent = 'Konfirmasi Pembayaran ✓';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+/* ================================================
+   base.css — shared styles for all pages
+   Thors Printing
+   ================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #1e2a1a;
+  --bg-dark: #161e13;
+  --yellow: #f5c842;
+  --yellow-hover: #e6b830;
+  --yellow-light: #fde98a;
+  --text: #f0ede3;
+  --text-dark: #1a1a1a;
+  --muted: #8a9e84;
+  --card: #f5c842;
+  --card-dark: #e8b830;
+  --card-border: #d4a820;
+  --nav-border: #2e3d28;
+  --success: #4caf74;
+  --warning: #f5a623;
+  --danger: #e05c5c;
+  --badge-produksi-bg: #f5a623;
+  --badge-selesai-bg: #4caf74;
+  --badge-bayar-bg: #bdbdbd;
+  --shadow: 0 4px 24px rgba(0,0,0,0.35);
+  --shadow-card: 0 2px 12px rgba(0,0,0,0.25);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 68px;
+  background: var(--bg-dark);
+  border-bottom: 1px solid var(--nav-border);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: var(--yellow);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.logo-placeholder {
+  width: 44px;
+  height: 44px;
+  background: var(--yellow);
+  border-radius: 50%;
+  border: 2px solid var(--yellow-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: var(--bg-dark);
+  font-weight: 900;
+  font-family: 'Playfair Display', serif;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 0 3px rgba(245,200,66,0.18);
+}
+
+/* Vintage circular logo feel */
+.logo-placeholder::before {
+  content: 'EST\A2018';
+  white-space: pre;
+  font-size: 0.42rem;
+  text-align: center;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  color: var(--bg-dark);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: color 0.2s;
+  letter-spacing: 0.01em;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--yellow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nav-cta {
+  background: transparent !important;
+  color: var(--yellow) !important;
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1.5px solid var(--yellow) !important;
+  font-weight: 700 !important;
+  font-size: 0.83rem !important;
+  transition: background 0.2s, color 0.2s !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-cta:hover {
+  background: var(--yellow) !important;
+  color: var(--bg-dark) !important;
+  text-decoration: none !important;
+}
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--yellow);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* ── BUTTONS ── */
+.btn-primary {
+  background: var(--yellow);
+  color: var(--text-dark);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 13px 30px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  background: var(--yellow-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: var(--bg-dark);
+  color: var(--yellow);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 13px 30px;
+  border-radius: 8px;
+  border: 1.5px solid var(--yellow);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-secondary:hover {
+  background: var(--yellow);
+  color: var(--text-dark);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── RESPONSIVE NAVBAR ── */
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+}

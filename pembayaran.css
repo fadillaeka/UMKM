@@ -1,0 +1,418 @@
+/* ================================================
+   pembayaran.css — Halaman Pembayaran
+   Thors Printing — screenshot-matched design
+   ================================================ */
+
+/* ── LAYOUT ── */
+.pay-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 28px;
+  padding: 40px 40px 80px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ── METHOD CARD (yellow big card) ── */
+.method-card {
+  background: var(--yellow);
+  border-radius: 18px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.4s ease both;
+}
+
+.method-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.method-card .subtitle {
+  color: rgba(26,26,26,0.55);
+  font-size: 0.84rem;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(26,26,26,0.5);
+  font-weight: 800;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+/* ── PAYMENT METHOD OPTIONS ── */
+.method-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.method-opt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1.5px solid rgba(0,0,0,0.12);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: rgba(255,255,255,0.45);
+}
+
+.method-opt:hover { border-color: rgba(0,0,0,0.3); background: rgba(255,255,255,0.65); }
+
+.method-opt.selected {
+  border-color: rgba(0,0,0,0.5);
+  background: rgba(255,255,255,0.85);
+}
+
+.method-opt input[type=radio] {
+  accent-color: var(--text-dark);
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+.method-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+.method-info { flex: 1; }
+
+.method-name {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.method-desc { font-size: 0.76rem; color: rgba(26,26,26,0.55); font-weight: 600; }
+
+/* ── METHOD DETAIL PANELS ── */
+.method-detail {
+  display: none;
+  margin-top: 16px;
+  padding: 18px;
+  background: rgba(255,255,255,0.4);
+  border: 1.5px solid rgba(0,0,0,0.1);
+  border-radius: 10px;
+}
+
+.method-detail.active { display: block; }
+
+.method-detail p {
+  font-size: 0.83rem;
+  color: rgba(26,26,26,0.6);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* Rekening Box */
+.rekening-box {
+  background: rgba(255,255,255,0.65);
+  border: 1.5px solid rgba(0,0,0,0.1);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.rekening-info .label {
+  font-size: 0.7rem;
+  color: rgba(26,26,26,0.5);
+  margin-bottom: 3px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.rekening-info .value {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--text-dark);
+  letter-spacing: 0.04em;
+}
+
+.rekening-info .atas-nama {
+  font-size: 0.76rem;
+  color: rgba(26,26,26,0.5);
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.copy-btn {
+  background: var(--text-dark);
+  border: none;
+  color: var(--yellow);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.copy-btn:hover { opacity: 0.85; }
+
+/* QRIS Placeholder */
+.qris-placeholder {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255,255,255,0.65);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.qris-placeholder .qr-mock {
+  width: 140px;
+  height: 140px;
+  background: #e8e8e8;
+  border: 2px solid #ccc;
+  margin: 0 auto 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+}
+
+.qris-placeholder p { font-size: 0.78rem; color: rgba(26,26,26,0.5); font-weight: 600; }
+
+/* Upload Bukti */
+.upload-bukti {
+  border: 2px dashed rgba(0,0,0,0.2);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  background: rgba(255,255,255,0.35);
+}
+
+.upload-bukti:hover { border-color: rgba(0,0,0,0.4); background: rgba(255,255,255,0.5); }
+
+.upload-bukti p { font-size: 0.8rem; color: rgba(26,26,26,0.55); }
+.upload-bukti p strong { color: var(--text-dark); font-weight: 800; }
+
+.bukti-preview {
+  display: none;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: rgba(26,26,26,0.6);
+  font-weight: 600;
+}
+
+/* Cash Info Box */
+.cash-info-box {
+  background: rgba(255,255,255,0.5);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.cash-info-box .info-label {
+  font-size: 0.78rem;
+  color: rgba(26,26,26,0.5);
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.cash-info-box .info-value {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+/* ── ORDER SUMMARY CARD ── */
+.order-summary-card {
+  background: var(--yellow);
+  border-radius: 14px;
+  padding: 24px 22px;
+  position: sticky;
+  top: 80px;
+  height: fit-content;
+  box-shadow: var(--shadow-card);
+  animation: fadeUp 0.4s 0.1s ease both;
+}
+
+.order-summary-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.86rem;
+}
+
+.sum-row .label { color: rgba(26,26,26,0.55); font-weight: 600; }
+.sum-row .value { font-weight: 700; color: var(--text-dark); }
+
+.sum-divider {
+  height: 1px;
+  background: rgba(0,0,0,0.12);
+  margin: 12px 0;
+}
+
+.sum-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sum-total .label {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+.sum-total .amount {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: var(--text-dark);
+}
+
+.btn-konfirmasi {
+  display: block;
+  width: 100%;
+  background: var(--text-dark);
+  color: var(--yellow);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 13px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  margin-top: 18px;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.btn-konfirmasi:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btn-back {
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: rgba(26,26,26,0.5);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.83rem;
+  padding: 9px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(0,0,0,0.15);
+  cursor: pointer;
+  margin-top: 8px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-back:hover { border-color: rgba(0,0,0,0.35); color: var(--text-dark); }
+
+/* ── SUCCESS OVERLAY ── */
+.success-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 28, 18, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+  padding: 24px;
+}
+
+.success-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.success-box {
+  background: var(--yellow);
+  border-radius: 20px;
+  padding: 44px 36px;
+  text-align: center;
+  max-width: 380px;
+  width: 100%;
+  animation: popIn 0.4s ease both;
+}
+
+.success-icon    { font-size: 4rem; margin-bottom: 14px; }
+
+.success-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.success-box p {
+  color: rgba(26,26,26,0.6);
+  font-size: 0.88rem;
+  margin-bottom: 24px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.success-actions { display: flex; flex-direction: column; gap: 10px; }
+
+.btn-lacak {
+  background: var(--text-dark);
+  color: var(--yellow);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 13px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  transition: opacity 0.2s;
+}
+
+.btn-lacak:hover { opacity: 0.85; }
+
+.btn-home {
+  color: rgba(26,26,26,0.55);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 8px;
+  display: block;
+  transition: color 0.2s;
+}
+
+.btn-home:hover { color: var(--text-dark); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .pay-layout          { grid-template-columns: 1fr; padding: 20px 16px; gap: 20px; }
+  .order-summary-card  { position: static; }
+  .method-card         { padding: 24px 18px; }
+}
